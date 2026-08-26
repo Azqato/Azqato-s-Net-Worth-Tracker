@@ -71,7 +71,7 @@ function nextInactivityMs() {
   const n = inactivityDismissCount();
   if (n === 0) return INACTIVITY_MS_1ST;
   if (n === 1) return INACTIVITY_MS_2ND;
-  return null; // user dismissed twice — never show again
+  return null; // user dismissed twice, never show again
 }
 
 function startInactivityTimer() {
@@ -98,8 +98,8 @@ function showInactivityModal() {
   const subtitle = modal.querySelector('.modal-header p');
   if (subtitle) {
     subtitle.textContent = isFinal
-      ? "This is the last time we'll remind you. Your data lives only in this browser — export a backup or create an account to keep it safe."
-      : "You've been inactive for 30 seconds. Your data is stored only in this browser — it will be lost if you clear your cache, use a different browser, or switch devices.";
+      ? "This is the last time we'll remind you. Your data lives only in this browser, so export a backup or create an account to keep it safe."
+      : "You've been inactive for 30 seconds. Your data is stored only in this browser, so it will be lost if you clear your cache, use a different browser, or switch devices.";
   }
 
   modal.style.display = 'flex';
@@ -132,17 +132,17 @@ function createAccount() {
   const password = document.getElementById('authPassword').value;
   if (!email)    { alert('Please enter your email address.'); return; }
   if (!password) { alert('Please create a password.'); return; }
-  // Placeholder — wire to your auth backend here
+  // Placeholder: wire to your auth backend here
   alert('Account creation is coming soon!\n\nFor now, use Export Data to download your snapshots and re-import them any time.');
 }
 
 function oauthSignIn(provider) {
-  // Placeholder — wire OAuth redirect/popup here
+  // Placeholder: wire OAuth redirect/popup here
   alert(`${provider} sign-in is coming soon!`);
 }
 
 function openSignIn() {
-  // Placeholder — swap modal content for a sign-in form here
+  // Placeholder: swap modal content for a sign-in form here
   alert('Sign-in is coming soon!');
 }
 
@@ -565,11 +565,11 @@ function downloadTemplate() {
   XLSX.utils.book_append_sheet(wb, ws, 'Net Worth Data');
 
   const instrData = [
-    ['NET WORTH TRACKER — DATA TEMPLATE'], [''],
+    ['NET WORTH TRACKER - DATA TEMPLATE'], [''],
     ['This template matches the expected import format.'],
     ['Instructions:'],
     ['1. Enter dates in M/D/YYYY format (e.g. 1/1/2022 for January 2022)'],
-    ['2. Enter dollar amounts as plain numbers — no $ sign or commas needed'],
+    ['2. Enter dollar amounts as plain numbers, no $ sign or commas needed'],
     ['3. Net Worth is for reference; the app calculates it automatically'],
     ['4. Delete the example row before importing'], [''],
     ['Categories:'],

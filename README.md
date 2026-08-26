@@ -1,117 +1,52 @@
 # Net Worth Tracker
 
-A browser-based personal finance tool for tracking monthly net worth across four asset categories — no account required, no data sent anywhere.
+A free, browser-based tool for tracking your personal net worth month by month. You enter your account balances, and the site turns them into charts, a history table, and a printable report. Nothing you type ever leaves your browser.
 
 **Live site**: [https://azqato.github.io/net-worth-tracker/](https://azqato.github.io/net-worth-tracker/)
 
 ---
 
-## Tech Stack
+## What the site offers
 
-| Technology | Version | Purpose |
-|---|---|---|
-| HTML5 | — | Markup (`index.html`, `app.html`) |
-| CSS3 | — | Styling with custom properties, grid, flexbox (`style.css`) |
-| Vanilla JavaScript | ES2020+ | All application logic (`app.js`) |
-| Chart.js | 4.4.0 | Line chart and doughnut chart (jsDelivr CDN) |
-| SheetJS (xlsx) | 0.20.1 | Excel `.xlsx` import and export (SheetJS CDN) |
-| GitHub Pages | — | Static hosting |
+The site has two pages.
 
-No build step. No bundler. No framework. No Node.js in production.
+**The Guide** (the page you land on) is a step-by-step walkthrough written for people who have never used the tool. It covers three tasks: setting up a spreadsheet in Google Sheets for the first time, importing that spreadsheet into the tracker, and exporting your data back out again for safekeeping. Each task is broken into numbered steps with the exact buttons and menus to click. There is also a short summary of the monthly routine once you are set up.
 
----
+**The Tracker** is the app itself. What you get from it:
 
-## Prerequisites
+- **A running total.** Your most recent net worth figure, the month it comes from, and how much it moved since the month before, in both dollars and percent.
+- **A breakdown by category.** Four cards covering cash equivalents, taxable investments, retirement accounts, and real estate. Each shows its balance, its share of your total, and its month-over-month change.
+- **A history chart.** A line chart plotting your net worth and each of the four categories across every month you have entered, so you can see the trajectory rather than a single number.
+- **An allocation chart.** A doughnut chart showing how your money is split across the four categories, with the percentages printed on the legend.
+- **A snapshot table.** Every month you have recorded, newest first, with the option to delete any single entry or clear everything at once.
+- **Spreadsheet import and export.** Download a blank template already formatted with the right columns, fill it in wherever you like, and upload it. Export works the same way in reverse and produces a file you can re-import later or open in Google Sheets.
+- **A printable report.** A one-page summary designed to stay legible on a plain black-and-white printer, with your headline figures, the history chart, and the last twelve months in a table.
+- **A backup reminder.** Because your data lives only in your browser, the app nudges you to export a copy if you sit idle. It asks twice at most, then stops.
 
-- A web browser (Chrome 80+, Firefox 79+, Safari 14+, Edge 80+) — required to run the app locally
-- Git — required to clone and contribute
-- No Node.js, npm, or other runtime required
+There is no account to create and nothing to install. Open the page and start typing. Your entries are saved in your own browser, which also means clearing your browser data erases them, so the export button is worth using.
 
 ---
 
-## Installation
+## Who it is for
 
-```bash
-git clone https://github.com/Azqato/net-worth-tracker.git
-cd net-worth-tracker
-```
+People who already keep an eye on their own finances, usually in a spreadsheet, and want to see the trend without handing their balances to a financial app. It suits anyone who updates their numbers about once a month, is comfortable with a browser and a spreadsheet, and would rather keep their data on their own machine than link a bank account to a service.
 
-That's it. There are no dependencies to install.
+It is not an aggregator. It will not connect to your bank, track spending, or follow you across devices. You type your numbers in, or import them from a spreadsheet, and the site charts them.
 
 ---
 
-## Running Locally
+## Current status
 
-Open `index.html` directly in a browser:
-
-```bash
-# macOS / Linux
-open index.html
-
-# Windows
-start index.html
-```
-
-Or serve with any static file server to avoid browser restrictions on local file access:
-
-```bash
-# Python 3
-python -m http.server 8080
-
-# Node.js (npx, no install required)
-npx serve .
-```
-
-Then open [http://localhost:8080](http://localhost:8080) in your browser.
-
-Default app URL when served: `http://localhost:8080/app.html`
+Live and in use. The core features are complete and working. Ongoing work is focused on polish, accessibility, and mobile layout rather than new capabilities.
 
 ---
 
-## Environment Variables
+## Where to learn more
 
-None. This is a fully static application with no server-side configuration.
+Everything technical lives in [`/docs`](docs/): setup and local development, architecture, data models, the design system, the security posture, the roadmap, and the full version history.
 
-No `.env` file is needed. No secrets are used. No API keys are required.
-
----
-
-## Build
-
-There is no build step. The source files are the production files.
-
----
-
-## Deploy
-
-Deployment is automatic via GitHub Pages.
-
-1. Push changes to the `main` branch:
-   ```bash
-   git push origin main
-   ```
-2. GitHub Actions builds and publishes Pages from the repo root.
-3. The live site updates at [https://azqato.github.io/net-worth-tracker/](https://azqato.github.io/net-worth-tracker/) within ~30 seconds.
-
-No manual deploy steps. No staging environment. No build artifacts to upload.
-
-**Pages configuration**: Settings → Pages → Source: Deploy from branch `main`, folder `/` (root).
-
----
-
-## Full Documentation
-
-See the [`/docs`](docs/) directory:
-
-| File | Contents |
+| Document | Contents |
 |---|---|
-| [PRD.md](docs/PRD.md) | Product requirements, user stories, feature list |
-| [TRD.md](docs/TRD.md) | Architecture, data models, internal data flow |
-| [DESIGN.md](docs/DESIGN.md) | Color palette, typography, component patterns |
-| [PATCHNOTES.md](docs/PATCHNOTES.md) | Full version history |
-| [PRFAQ.md](docs/PRFAQ.md) | Press release and FAQ |
-| [TENETS.md](docs/TENETS.md) | Product principles |
-| [METRICS.md](docs/METRICS.md) | Success metrics and targets |
-| [ROADMAP.md](docs/ROADMAP.md) | Milestones and planned features |
-| [SECURITY.md](docs/SECURITY.md) | Security posture and data handling |
-| [RUNBOOK.md](docs/RUNBOOK.md) | Local setup, deploy, rollback, common errors |
+| [docs/PRD.md](docs/PRD.md) | Product requirements, tenets, roadmap, metrics, architecture, runbook, security, conventions |
+| [docs/DESIGN.md](docs/DESIGN.md) | Color palette, typography, spacing, breakpoints, component patterns, accessibility |
+| [docs/PATCHNOTES.md](docs/PATCHNOTES.md) | Full version history |

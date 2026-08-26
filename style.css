@@ -534,7 +534,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 }
 .auth-footer-link a:hover { text-decoration: underline; }
 
-/* ── PRINT STYLES — pure black/white for monochrome laser printer compatibility ── */
+/* ── PRINT STYLES: pure black/white for monochrome laser printer compatibility ── */
 .print-report { display: none; }
 
 @media print {
